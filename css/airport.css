@@ -1,0 +1,887 @@
+/* Airport pickup scene */
+
+.airport_scene {
+	width: 100%;
+	height: 100%;
+	position: relative;
+	overflow: hidden;
+	background: linear-gradient(#9bd7ff 0%, #dff5ff 48%, #8aa2ad 48%, #66747b 100%);
+}
+
+.airport_sky {
+	position: absolute;
+	width: 100%;
+	height: 48%;
+	top: 0;
+	left: 0;
+}
+
+.airport_cloud {
+	position: absolute;
+	width: 180px;
+	height: 60px;
+	border-radius: 60px;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 55px 12px 0 rgba(255, 255, 255, 0.8), 105px -4px 0 rgba(255, 255, 255, 0.75);
+}
+
+.cloud_a {
+	left: 7%;
+	top: 16%;
+}
+
+.cloud_b {
+	right: 12%;
+	top: 8%;
+	transform: scale(0.75);
+}
+
+.airport_terminal {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 42%;
+	background: #e8edf0;
+	border-top: 8px solid #ffffff;
+	box-shadow: inset 0 -20px 0 rgba(0, 0, 0, 0.08);
+}
+
+.terminal_sign {
+	position: absolute;
+	left: 8%;
+	top: 16%;
+	padding: 8px 28px;
+	color: #fff;
+	background: #2877b8;
+	font: bold 22px/1 Arial, sans-serif;
+	letter-spacing: 2px;
+	border-radius: 4px;
+}
+
+.terminal_windows {
+	position: absolute;
+	left: 28%;
+	right: 8%;
+	top: 22%;
+	height: 40%;
+	background: repeating-linear-gradient(90deg, #8fc3df 0 70px, #d9eef8 70px 82px);
+	border: 5px solid #f9fbfc;
+}
+
+.runway {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 52%;
+	background: linear-gradient(#7d8b91, #505a60);
+}
+
+.runway:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 44%;
+	height: 8px;
+	background: repeating-linear-gradient(90deg, #fff 0 70px, transparent 70px 130px);
+	opacity: 0.85;
+}
+
+.plane {
+	position: absolute;
+	left: 52%;
+	top: 35%;
+	width: 42%;
+	height: 24%;
+	transform: translateX(120%);
+	transition: transform 1800ms ease-out;
+	z-index: 3;
+}
+
+.airport_scene.airport_active .plane {
+	transform: translateX(0);
+}
+
+.plane_body {
+	position: absolute;
+	left: 7%;
+	top: 28%;
+	width: 78%;
+	height: 42%;
+	background: #fff;
+	border-radius: 70px 110px 110px 70px;
+	box-shadow: inset 0 -16px 0 #d6e3ea;
+}
+
+.plane_body:after {
+	content: "";
+	position: absolute;
+	left: 12%;
+	right: 8%;
+	bottom: 10px;
+	height: 5px;
+	background: #337fb8;
+}
+
+.plane_nose {
+	position: absolute;
+	right: 5%;
+	top: 34%;
+	width: 14%;
+	height: 30%;
+	background: #fff;
+	border-radius: 0 100px 100px 0;
+}
+
+.plane_tail {
+	position: absolute;
+	left: 1%;
+	top: 4%;
+	width: 16%;
+	height: 45%;
+	background: #2e82c1;
+	clip-path: polygon(0 0, 100% 52%, 20% 100%);
+}
+
+.plane_wing {
+	position: absolute;
+	left: 38%;
+	top: 56%;
+	width: 28%;
+	height: 42%;
+	background: #cbd9e0;
+	clip-path: polygon(0 0, 100% 10%, 52% 100%, 18% 92%);
+}
+
+.plane_windows {
+	position: absolute;
+	left: 18%;
+	top: 24%;
+	width: 45%;
+	height: 12px;
+	background: repeating-linear-gradient(90deg, #5aa7d5 0 18px, transparent 18px 34px);
+	border-radius: 20px;
+}
+
+.plane_door {
+	position: absolute;
+	left: 12%;
+	top: 22%;
+	width: 10%;
+	height: 58%;
+	border: 3px solid #78a9c5;
+	background: #eef8ff;
+	transform-origin: left center;
+	transition: transform 700ms ease-in;
+}
+
+.airport_scene.girl_arrives .plane_door {
+	transform: rotateY(72deg);
+}
+
+.plane_wheel {
+	position: absolute;
+	top: 68%;
+	width: 20px;
+	height: 20px;
+	background: #263238;
+	border-radius: 50%;
+}
+
+.wheel_left {
+	left: 25%;
+}
+
+.wheel_right {
+	left: 72%;
+}
+
+.airport_boy,
+.airport_girl,
+.hug_boy,
+.hug_girl {
+	position: absolute;
+	width: 151px;
+	height: 291px;
+	background-repeat: no-repeat;
+	z-index: 6;
+}
+
+.airport_boy {
+	display: none;
+}
+
+.airport-runner {
+	z-index: 8;
+}
+
+#boy.hasFlower:before {
+	content: "";
+	position: absolute;
+	left: 92px;
+	top: 114px;
+	width: 42px;
+	height: 70px;
+	background:
+		linear-gradient(68deg, transparent 0 46%, #2f9e44 47% 52%, transparent 53% 100%),
+		linear-gradient(90deg, transparent 0 46%, #2b8a3e 47% 52%, transparent 53% 100%),
+		linear-gradient(112deg, transparent 0 46%, #40c057 47% 52%, transparent 53% 100%),
+		linear-gradient(145deg, transparent 0 34%, #ffe1ec 35% 76%, transparent 77% 100%);
+	transform: rotate(-24deg);
+	z-index: 10;
+}
+
+#boy.hasFlower:after {
+	content: "";
+	position: absolute;
+	left: 76px;
+	top: 78px;
+	width: 64px;
+	height: 54px;
+	background:
+		radial-gradient(circle at 23% 56%, #ff4d6d 0 11px, transparent 12px),
+		radial-gradient(circle at 42% 30%, #ff8fab 0 12px, transparent 13px),
+		radial-gradient(circle at 62% 52%, #f03e3e 0 11px, transparent 12px),
+		radial-gradient(circle at 78% 28%, #ff6b9a 0 10px, transparent 11px),
+		radial-gradient(circle at 52% 70%, #c92a2a 0 9px, transparent 10px),
+		radial-gradient(ellipse at 52% 62%, #2f9e44 0 9px, transparent 10px);
+	transform: rotate(-24deg);
+	z-index: 11;
+}
+
+.airport_girl {
+	left: 76%;
+	top: 56%;
+	width: 92px;
+	height: 214px;
+	transform-origin: bottom center;
+	opacity: 0;
+	transition: opacity 500ms ease, left 1900ms ease, top 1900ms ease;
+}
+
+.airport_girl > div {
+	position: absolute;
+}
+
+.airport_girl:before {
+	content: "";
+	position: absolute;
+	left: 16px;
+	top: 202px;
+	width: 64px;
+	height: 14px;
+	background: rgba(0, 0, 0, 0.14);
+	border-radius: 50%;
+}
+
+.airport_girl .side_hair {
+	left: 33px;
+	top: 12px;
+	width: 44px;
+	height: 86px;
+	background: #a44b35;
+	border-radius: 26px 28px 26px 30px;
+	z-index: 1;
+}
+
+.airport_girl .side_hair:before {
+	content: "";
+	position: absolute;
+	left: -18px;
+	top: 1px;
+	width: 46px;
+	height: 36px;
+	background: #c7684a;
+	border-radius: 26px 18px 24px 18px;
+}
+
+.airport_girl .side_face {
+	left: 18px;
+	top: 25px;
+	width: 46px;
+	height: 50px;
+	background: #ffd3c2;
+	border-radius: 54% 42% 48% 52%;
+	z-index: 3;
+}
+
+.airport_girl .side_face:before {
+	content: "";
+	position: absolute;
+	left: 15px;
+	top: 23px;
+	width: 6px;
+	height: 6px;
+	background: #302027;
+	border-radius: 50%;
+}
+
+.airport_girl .side_face:after {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 28px;
+	width: 10px;
+	height: 5px;
+	border-bottom: 2px solid #d98a78;
+	border-radius: 50%;
+}
+
+.airport_girl .side_body {
+	left: 29px;
+	top: 76px;
+	width: 42px;
+	height: 54px;
+	background: #fff;
+	border-radius: 14px 12px 8px 8px;
+	z-index: 2;
+}
+
+.airport_girl .side_arm {
+	left: 20px;
+	top: 88px;
+	width: 45px;
+	height: 12px;
+	background: #ffd3c2;
+	border-radius: 999px;
+	transform: rotate(-18deg);
+	z-index: 4;
+}
+
+.airport_girl .side_skirt {
+	left: 17px;
+	top: 123px;
+	width: 68px;
+	height: 38px;
+	background: #ff7b82;
+	clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+	z-index: 2;
+}
+
+.airport_girl .side_leg {
+	top: 158px;
+	width: 13px;
+	height: 44px;
+	background: #ffd3c2;
+	border-radius: 8px;
+	z-index: 1;
+}
+
+.airport_girl .side_leg_front {
+	left: 34px;
+	transform: rotate(8deg);
+}
+
+.airport_girl .side_leg_back {
+	left: 59px;
+	transform: rotate(-6deg);
+}
+
+.airport_girl .side_shoe {
+	top: 198px;
+	width: 24px;
+	height: 8px;
+	background: #ff7b82;
+	border-radius: 999px;
+	z-index: 2;
+}
+
+.airport_girl .side_shoe_front {
+	left: 25px;
+}
+
+.airport_girl .side_shoe_back {
+	left: 53px;
+}
+
+.airport_scene.girl_arrives .airport_girl {
+	opacity: 1;
+	left: 52%;
+	top: 56%;
+}
+
+.luggage {
+	position: absolute;
+	left: 78%;
+	top: 72%;
+	width: 58px;
+	height: 84px;
+	background: #ce5d7b;
+	border: 5px solid #96364c;
+	border-radius: 8px;
+	z-index: 5;
+	opacity: 0;
+	transition: opacity 500ms ease, left 1500ms ease;
+}
+
+.luggage:before {
+	content: "";
+	position: absolute;
+	left: 17px;
+	top: -24px;
+	width: 20px;
+	height: 22px;
+	border: 4px solid #96364c;
+	border-bottom: 0;
+	border-radius: 10px 10px 0 0;
+}
+
+.luggage:after {
+	content: "";
+	position: absolute;
+	left: 8px;
+	right: 8px;
+	bottom: -12px;
+	height: 10px;
+	background: radial-gradient(circle at 8px 5px, #263238 0 5px, transparent 6px),
+		radial-gradient(circle at calc(100% - 8px) 5px, #263238 0 5px, transparent 6px);
+}
+
+.airport_scene.girl_arrives .luggage {
+	opacity: 1;
+	left: 56%;
+}
+
+.airport_scene.gift_done .luggage {
+	left: 47%;
+}
+
+.flower_gift {
+	position: absolute;
+	left: 42%;
+	top: 57%;
+	width: 70px;
+	height: 90px;
+	z-index: 8;
+	opacity: 0;
+	transform: rotate(-20deg);
+	transition: opacity 400ms ease, left 900ms ease, top 900ms ease;
+}
+
+.flower_gift:before {
+	content: "";
+	position: absolute;
+	left: 18px;
+	top: 34px;
+	width: 44px;
+	height: 56px;
+	background:
+		linear-gradient(65deg, transparent 0 45%, #2f9e44 46% 52%, transparent 53%),
+		linear-gradient(90deg, transparent 0 45%, #2b8a3e 46% 52%, transparent 53%),
+		linear-gradient(115deg, transparent 0 45%, #40c057 46% 52%, transparent 53%),
+		linear-gradient(145deg, transparent 0 34%, #ffe1ec 35% 78%, transparent 79%);
+}
+
+.flower_gift:after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 70px;
+	height: 56px;
+	background:
+		radial-gradient(circle at 22% 58%, #ff4d6d 0 12px, transparent 13px),
+		radial-gradient(circle at 42% 28%, #ff8fab 0 13px, transparent 14px),
+		radial-gradient(circle at 62% 54%, #f03e3e 0 12px, transparent 13px),
+		radial-gradient(circle at 78% 30%, #ff6b9a 0 11px, transparent 12px),
+		radial-gradient(circle at 52% 74%, #c92a2a 0 10px, transparent 11px),
+		radial-gradient(ellipse at 50% 64%, #2f9e44 0 10px, transparent 11px);
+}
+
+.airport_scene.gift_done .flower_gift {
+	opacity: 1;
+	left: 51%;
+	top: 58%;
+}
+
+.hug_frame {
+	position: absolute;
+	left: 38%;
+	top: 50%;
+	width: 370px;
+	height: 280px;
+	z-index: 9;
+	opacity: 0;
+	transition: opacity 800ms ease;
+}
+
+.final_person,
+.final_person * {
+	position: absolute;
+	box-sizing: border-box;
+}
+
+.final_person {
+	width: 126px;
+	height: 238px;
+	bottom: 12px;
+	z-index: 12;
+}
+
+.final_girl {
+	left: 188px;
+}
+
+.final_boy {
+	left: 44px;
+}
+
+.final_person .face {
+	left: 36px;
+	top: 30px;
+	width: 56px;
+	height: 58px;
+	background: #ffd3c2;
+	border-radius: 50%;
+	z-index: 3;
+}
+
+.final_person .face:before,
+.final_person .face:after {
+	content: "";
+	position: absolute;
+	top: 27px;
+	width: 6px;
+	height: 6px;
+	background: #302027;
+	border-radius: 50%;
+}
+
+.final_person .face:before {
+	left: 19px;
+}
+
+.final_person .face:after {
+	right: 19px;
+}
+
+.final_girl .hair {
+	left: 24px;
+	top: 16px;
+	width: 80px;
+	height: 104px;
+	background: #a44b35;
+	border-radius: 44px 44px 36px 36px;
+	z-index: 1;
+}
+
+.final_girl .hair:before {
+	content: "";
+	position: absolute;
+	left: 11px;
+	top: 8px;
+	width: 48px;
+	height: 24px;
+	background: #c7684a;
+	border-radius: 50%;
+}
+
+.final_boy .hair {
+	left: 32px;
+	top: 18px;
+	width: 64px;
+	height: 42px;
+	background: #7b3554;
+	border-radius: 52% 58% 44% 50%;
+	z-index: 4;
+}
+
+.final_boy .hair:before {
+	content: "";
+	position: absolute;
+	right: -6px;
+	top: -2px;
+	width: 24px;
+	height: 22px;
+	background: #7b3554;
+	clip-path: polygon(0 100%, 100% 0, 70% 100%);
+}
+
+.final_person .body {
+	left: 34px;
+	top: 86px;
+	width: 60px;
+	height: 74px;
+	background: #fff;
+	border-radius: 12px 12px 8px 8px;
+	z-index: 2;
+}
+
+.final_girl .body:after {
+	content: "";
+	position: absolute;
+	left: -12px;
+	top: 52px;
+	width: 84px;
+	height: 44px;
+	background: #ff7b82;
+	clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+}
+
+.final_boy .body {
+	background: #fff;
+}
+
+.final_boy .body:after {
+	content: "";
+	position: absolute;
+	left: 28px;
+	top: 8px;
+	width: 7px;
+	height: 7px;
+	background: #ff4d6d;
+	border-radius: 50%;
+}
+
+.final_person .arm {
+	top: 96px;
+	width: 15px;
+	height: 82px;
+	background: #ffd3c2;
+	border-radius: 999px;
+	z-index: 5;
+	transform-origin: top center;
+}
+
+.final_girl .arm-left {
+	left: 22px;
+	transform: rotate(18deg);
+}
+
+.final_girl .arm-right {
+	left: 87px;
+	top: 98px;
+	width: 15px;
+	height: 78px;
+	transform: rotate(-8deg);
+}
+
+.final_boy .arm-left {
+	left: 24px;
+	top: 98px;
+	width: 15px;
+	height: 80px;
+	transform: rotate(7deg);
+}
+
+.final_boy .arm-right {
+	left: 88px;
+	top: 96px;
+	width: 15px;
+	height: 82px;
+	transform: rotate(-18deg);
+}
+
+.final_person .leg {
+	top: 160px;
+	width: 17px;
+	height: 58px;
+	background: #ffd3c2;
+	z-index: 1;
+}
+
+.final_girl .leg-left {
+	left: 39px;
+}
+
+.final_girl .leg-right {
+	left: 70px;
+}
+
+.final_boy .leg {
+	background: #5d84d8;
+	width: 23px;
+	height: 68px;
+	top: 156px;
+}
+
+.final_boy .leg-left {
+	left: 33px;
+}
+
+.final_boy .leg-right {
+	left: 70px;
+}
+
+.final_person .shoe {
+	top: 215px;
+	width: 24px;
+	height: 9px;
+	background: #fff;
+	border-radius: 10px;
+	z-index: 3;
+}
+
+.final_girl .shoe {
+	background: #ff7b82;
+}
+
+.final_girl .shoe-left {
+	left: 34px;
+}
+
+.final_girl .shoe-right {
+	left: 65px;
+}
+
+.final_boy .shoe-left {
+	left: 28px;
+}
+
+.final_boy .shoe-right {
+	left: 68px;
+}
+
+.holding_hands {
+	display: none;
+}
+
+.pose_bouquet {
+	left: 42px;
+	top: 108px;
+	width: 84px;
+	height: 98px;
+	z-index: 20;
+	transform: rotate(-8deg) scale(0.9);
+}
+
+.pose_bouquet .wrap {
+	left: 29px;
+	top: 45px;
+	width: 34px;
+	height: 50px;
+	background: #ffe1ec;
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.pose_bouquet .stem {
+	top: 44px;
+	width: 5px;
+	height: 48px;
+	background: #2b8a3e;
+	border-radius: 999px;
+	transform-origin: top center;
+}
+
+.pose_bouquet .stem-one {
+	left: 39px;
+	transform: rotate(-16deg);
+}
+
+.pose_bouquet .stem-two {
+	left: 45px;
+}
+
+.pose_bouquet .stem-three {
+	left: 51px;
+	transform: rotate(16deg);
+}
+
+.pose_bouquet .bloom {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.pose_bouquet .bloom-one {
+	left: 13px;
+	top: 24px;
+	background: #ff4d6d;
+}
+
+.pose_bouquet .bloom-two {
+	left: 31px;
+	top: 4px;
+	background: #ff8fab;
+}
+
+.pose_bouquet .bloom-three {
+	left: 50px;
+	top: 24px;
+	background: #f03e3e;
+}
+
+.pose_bouquet .bloom-four {
+	left: 35px;
+	top: 32px;
+	background: #c92a2a;
+}
+
+.airport_scene.hugging .airport_girl,
+.airport_scene.hugging .flower_gift {
+	opacity: 0;
+}
+
+.airport_scene.hugging .luggage {
+	left: 34%;
+	opacity: 1;
+}
+
+.airport_scene.hugging .hug_frame {
+	opacity: 1;
+}
+
+.letter_button {
+	position: absolute;
+	left: 50%;
+	bottom: 7%;
+	z-index: 100001;
+	padding: 16px 34px;
+	color: #fff;
+	background: linear-gradient(135deg, #ff6b9a, #f03e3e);
+	border-radius: 999px;
+	text-decoration: none;
+	font: bold 22px/1 Arial, sans-serif;
+	letter-spacing: 2px;
+	box-shadow: 0 12px 28px rgba(240, 62, 62, 0.34);
+	opacity: 0;
+	pointer-events: none;
+	transform: translateX(-50%) translateY(22px) scale(0.92);
+	transition: opacity 700ms ease, transform 700ms ease, box-shadow 300ms ease;
+}
+
+.letter_button:hover {
+	box-shadow: 0 16px 36px rgba(240, 62, 62, 0.45);
+	transform: translateX(-50%) translateY(0) scale(1.04);
+}
+
+.airport_scene.letter_ready .letter_button {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translateX(-50%) translateY(0) scale(1);
+}
+
+@media (max-width: 760px) {
+	.plane {
+		width: 72%;
+		left: 0;
+	}
+
+	.airport_boy,
+	.airport_girl,
+	.hug_boy,
+	.hug_girl {
+		transform: scale(0.56);
+	}
+
+	.airport_scene.girl_arrives .airport_girl {
+		left: 30%;
+	}
+
+	.airport_scene.boy_waiting .airport_boy {
+		left: 58%;
+	}
+
+	.hug_frame {
+		left: 34%;
+	}
+
+	.letter_button {
+		bottom: 5%;
+		padding: 13px 24px;
+		font-size: 18px;
+	}
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Iris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 浅色调:红 / 绿 / 黄 / 棕 / 灰 */
+    --paper:    #FCF8EF;   /* 信纸 */
+    --desk-1:   #F5EEDE;   /* 桌面 */
+    --desk-2:   #ECE2CE;
+    --ink:      #6B4F3A;   /* 棕色墨迹(正文) */
+    --ink-soft: #9C8268;   /* 浅棕(次要文字) */
+    --gray:     #ADA396;   /* 灰 */
+    --red:      #E89A94;   /* 浅红(爱心 / 页边线) */
+    --red-soft: #F2C7C2;
+    --green:    #A9C49C;   /* 浅绿(叶子 / 胶带) */
+    --yellow:   #F1D789;   /* 浅黄(小太阳 / 胶带) */
+    --brown:    #CBA98B;   /* 浅棕(信封 / 描边) */
+    --line:     rgba(140,160,148,0.30); /* 横向格线 */
+
+    --lh: 38px;            /* 行高 = 格线间距 */
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ -webkit-text-size-adjust:100%; }
+
+  body{
+    min-height:100vh;
+    font-family:"Noto Sans SC", sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 800px at 50% -10%, var(--desk-1), var(--desk-2));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:48px 18px 80px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* ---------- 桌面上漂浮的小涂鸦 ---------- */
+  .float{
+    position:fixed;
+    opacity:.5;
+    pointer-events:none;
+    z-index:0;
+    animation:bob 6s ease-in-out infinite;
+  }
+  .float.a{ top:14%; left:8%;  animation-delay:0s;   }
+  .float.b{ top:62%; left:5%;  animation-delay:1.4s; }
+  .float.c{ top:22%; right:7%; animation-delay:.7s;  }
+  .float.d{ top:70%; right:9%; animation-delay:2.1s; }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0) rotate(-4deg); }
+    50%   { transform:translateY(-14px) rotate(4deg); }
+  }
+
+  /* ---------- 信纸 ---------- */
+  .sheet{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:640px;
+    background:var(--paper);
+    border-radius:6px;
+    padding:0;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.7) inset,
+      0 22px 45px -22px rgba(107,79,58,.45),
+      0 8px 18px -12px rgba(107,79,58,.30);
+    animation:rise .9s cubic-bezier(.2,.7,.25,1) both;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(26px) scale(.98); }
+    to  { opacity:1; transform:translateY(0)    scale(1); }
+  }
+
+  /* 和纸胶带 */
+  .tape{
+    position:absolute;
+    width:108px; height:34px;
+    top:-15px;
+    opacity:.85;
+    box-shadow:0 2px 5px -2px rgba(107,79,58,.35);
+  }
+  .tape.left { left:26px;  transform:rotate(-5deg);
+    background:repeating-linear-gradient(45deg, var(--green) 0 9px, #bcd3b1 9px 18px); }
+  .tape.right{ right:26px; transform:rotate(4deg);
+    background:repeating-linear-gradient(45deg, var(--yellow) 0 9px, #f7e4a6 9px 18px); }
+
+  /* 抬头装饰 */
+  .header{
+    padding:42px 40px 6px;
+    text-align:center;
+  }
+  .doodles{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:8px;
+  }
+  .doodles svg{ display:block; }
+  .doodles .pop{ animation:pop .6s cubic-bezier(.2,1.6,.4,1) both; }
+  .doodles .pop:nth-child(1){ animation-delay:.5s; }
+  .doodles .pop:nth-child(2){ animation-delay:.62s; }
+  .doodles .pop:nth-child(3){ animation-delay:.74s; }
+  .doodles .pop:nth-child(4){ animation-delay:.86s; }
+  .doodles .pop:nth-child(5){ animation-delay:.98s; }
+  @keyframes pop{
+    from{ opacity:0; transform:scale(.4) translateY(6px); }
+    to  { opacity:1; transform:scale(1)  translateY(0); }
+  }
+  .eyebrow{
+    font-family:"Ma Shan Zheng", cursive;
+    font-size:1.5rem;
+    color:var(--red);
+    letter-spacing:.12em;
+  }
+  .date{
+    margin-top:4px;
+    font-size:.82rem;
+    color:var(--gray);
+    letter-spacing:.05em;
+  }
+
+  /* 正文区:浅红页边线 + 浅色横向格线 */
+  .body-wrap{
+    margin:14px 0 6px;
+    padding:0 40px;
+  }
+  .ruled{
+    position:relative;
+    padding:6px 18px 14px 40px;
+    background-image:
+      linear-gradient(to bottom, transparent calc(var(--lh) - 1px), var(--line) calc(var(--lh) - 1px), var(--line) var(--lh));
+    background-size:100% var(--lh);
+    background-position:0 8px;
+  }
+  /* 左侧浅红竖向页边线 */
+  .ruled::before{
+    content:"";
+    position:absolute;
+    top:-2px; bottom:-2px;
+    left:24px;
+    width:2px;
+    background:var(--red);
+    opacity:.65;
+  }
+
+  .greeting{
+    font-family:"Ma Shan Zheng", cursive;
+    font-size:1.7rem;
+    color:var(--ink);
+    line-height:var(--lh);
+    margin-bottom:2px;
+  }
+
+  .letter{
+    font-family:"Noto Serif SC", serif;
+    font-size:17px;
+    line-height:var(--lh);
+    color:var(--ink);
+    text-align:justify;
+  }
+  .letter p{ margin:0; text-indent:2em; }
+  .letter p + p{ margin-top:0; }
+
+  /* 落款 */
+  .sign{
+    margin-top:var(--lh);
+    text-align:right;
+  }
+  .sign .from{
+    font-family:"Noto Serif SC", serif;
+    font-size:16px;
+    color:var(--ink-soft);
+    line-height:var(--lh);
+  }
+  .sign .name{
+    font-family:"Ma Shan Zheng", cursive;
+    font-size:1.8rem;
+    color:var(--red);
+    line-height:1.2;
+  }
+
+  /* 信纸底部:小印章 + 涂鸦 */
+  .footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 40px 34px;
+  }
+  .ps{
+    font-family:"Noto Serif SC", serif;
+    font-size:14px;
+    color:var(--ink-soft);
+    max-width:70%;
+  }
+  .seal{
+    flex:0 0 auto;
+    animation:beat 2.6s ease-in-out infinite;
+    transform-origin:center;
+  }
+  @keyframes beat{
+    0%,100%{ transform:scale(1); }
+    14%    { transform:scale(1.12); }
+    28%    { transform:scale(1); }
+    42%    { transform:scale(1.08); }
+  }
+
+  /* 页脚小字 */
+  .made{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:640px;
+    text-align:center;
+    margin-top:22px;
+    font-size:.72rem;
+    color:var(--gray);
+    letter-spacing:.08em;
+  }
+
+  @media (max-width:520px){
+    .header{ padding:36px 22px 6px; }
+    .body-wrap{ padding:0 18px; }
+    .ruled{ padding-left:34px; }
+    .ruled::before{ left:18px; }
+    .footer{ padding:8px 22px 30px; flex-direction:column; gap:14px; align-items:flex-start; }
+    .ps{ max-width:100%; }
+    .greeting{ font-size:1.45rem; }
+    .float{ display:none; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; }
+  }
+
+  .photos{ display:flex; gap:14px; margin:18px 0; }
+  .photos img{
+    flex:1 1 0; min-width:0;     /* 两张严格等宽均分 */
+    aspect-ratio:4/3;            /* 形状:4/3 横图;正方形改 1/1,竖图改 3/4 */
+    object-fit:cover;            /* 自动裁剪填满,保证两张完全等大 */
+    border-radius:10px;
+    border:5px solid #fff;       /* 白色相框边 */
+    box-shadow:0 6px 14px -8px rgba(107,79,58,.4);
+    background:#f0e9da;
+  }
+
+  body.locked{
+    overflow:hidden;
+  }
+
+  body.locked .sheet,
+  body.locked .made,
+  body.locked .float{
+    visibility:hidden;
+  }
+
+  .password-gate{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:
+      radial-gradient(800px 520px at 50% 10%, rgba(252,248,239,.98), rgba(236,226,206,.96)),
+      linear-gradient(135deg, rgba(242,199,194,.45), rgba(169,196,156,.35));
+  }
+
+  .password-card{
+    width:min(420px, 100%);
+    padding:34px 30px 30px;
+    text-align:center;
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:0 22px 55px -28px rgba(107,79,58,.65);
+    border:1px solid rgba(203,169,139,.38);
+  }
+
+  .password-card h1{
+    font-family:"Ma Shan Zheng", cursive;
+    color:var(--red);
+    font-size:2rem;
+    font-weight:400;
+    margin-bottom:10px;
+  }
+
+  .password-card p{
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.8;
+    margin-bottom:18px;
+  }
+
+  .password-card input{
+    width:100%;
+    height:48px;
+    padding:0 16px;
+    border:1px solid rgba(203,169,139,.75);
+    border-radius:999px;
+    outline:none;
+    color:var(--ink);
+    background:#fffaf1;
+    font-size:16px;
+    text-align:center;
+  }
+
+  .password-card input:focus{
+    border-color:var(--red);
+    box-shadow:0 0 0 4px rgba(232,154,148,.18);
+  }
+
+  .password-card button{
+    width:100%;
+    height:48px;
+    margin-top:14px;
+    border:0;
+    border-radius:999px;
+    color:#fff;
+    background:linear-gradient(135deg, #E89A94, #d97474);
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.08em;
+    cursor:pointer;
+    box-shadow:0 12px 24px -16px rgba(217,116,116,.8);
+  }
+
+  .password-card .password-error{
+    min-height:22px;
+    margin-top:12px;
+    color:#c95656;
+    font-size:14px;
+  }
+
+  .password-gate.unlocked{
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .45s ease;
+  }
+
+</style>
+</head>
+<body class="locked">
+
+  <div class="password-gate" id="passwordGate">
+    <form class="password-card" id="passwordForm">
+      <h1>给 Iris 的信</h1>
+      <p>这封信只给知道密码的人看。</p>
+      <input id="passwordInput" type="password" autocomplete="off" placeholder="请输入密码">
+      <button type="submit">打开信件</button>
+      <div class="password-error" id="passwordError"></div>
+    </form>
+  </div>
+
+  <!-- 背景漂浮涂鸦 -->
+  <svg class="float a" width="40" height="40" viewBox="0 0 24 24" fill="none">
+    <path d="M12 21s-7-4.6-9.2-9C1.3 8.6 3 5 6.4 5 8.5 5 10 6.4 12 8.6 14 6.4 15.5 5 17.6 5 21 5 22.7 8.6 21.2 12 19 16.4 12 21 12 21Z" fill="#E89A94"/>
+  </svg>
+  <svg class="float b" width="44" height="44" viewBox="0 0 24 24" fill="none">
+    <path d="M12 22c0-6 0-10 7-13-1 7-3 10-7 13Z" fill="#A9C49C"/>
+    <path d="M12 22C12 17 12 13 5 10c1 6 3 9 7 12Z" fill="#bcd3b1"/>
+    <path d="M12 22V12" stroke="#8aa97e" stroke-width="1.2" stroke-linecap="round"/>
+  </svg>
+  <svg class="float c" width="40" height="40" viewBox="0 0 24 24" fill="none">
+    <circle cx="12" cy="12" r="5" fill="#F1D789"/>
+    <g stroke="#e9c45f" stroke-width="1.6" stroke-linecap="round">
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>
+    </g>
+  </svg>
+  <svg class="float d" width="36" height="36" viewBox="0 0 24 24" fill="none">
+    <path d="M12 21s-7-4.6-9.2-9C1.3 8.6 3 5 6.4 5 8.5 5 10 6.4 12 8.6 14 6.4 15.5 5 17.6 5 21 5 22.7 8.6 21.2 12 19 16.4 12 21 12 21Z" fill="#F2C7C2"/>
+  </svg>
+
+  <article class="sheet">
+    <span class="tape left"></span>
+    <span class="tape right"></span>
+
+    <header class="header">
+      <div class="doodles">
+        <!-- 小叶子 -->
+        <svg class="pop" width="26" height="30" viewBox="0 0 24 28" fill="none">
+          <path d="M12 26c0-7 0-12 8-15-1 8-3 11-8 15Z" fill="#A9C49C"/>
+          <path d="M12 26V11" stroke="#8aa97e" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <!-- 爱心 -->
+        <svg class="pop" width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <path d="M12 21s-7-4.6-9.2-9C1.3 8.6 3 5 6.4 5 8.5 5 10 6.4 12 8.6 14 6.4 15.5 5 17.6 5 21 5 22.7 8.6 21.2 12 19 16.4 12 21 12 21Z" fill="#E89A94"/>
+        </svg>
+        <!-- 信封 -->
+        <svg class="pop" width="46" height="36" viewBox="0 0 46 36" fill="none">
+          <rect x="2" y="4" width="42" height="28" rx="4" fill="#FCF8EF" stroke="#CBA98B" stroke-width="2"/>
+          <path d="M3 6l20 14L43 6" stroke="#CBA98B" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M23 18s-2.6-1.7-3.4-3.3c-.6-1.3.1-2.7 1.4-2.7.8 0 1.5.5 2 1.3.5-.8 1.2-1.3 2-1.3 1.3 0 2 1.4 1.4 2.7C25.6 16.3 23 18 23 18Z" fill="#E89A94"/>
+        </svg>
+        <!-- 小太阳 -->
+        <svg class="pop" width="30" height="30" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="5" fill="#F1D789"/>
+          <g stroke="#e9c45f" stroke-width="1.6" stroke-linecap="round">
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>
+          </g>
+        </svg>
+        <!-- 小叶子 -->
+        <svg class="pop" width="26" height="30" viewBox="0 0 24 28" fill="none">
+          <path d="M12 26c0-7 0-12-8-15 1 8 3 11 8 15Z" fill="#bcd3b1"/>
+          <path d="M12 26V11" stroke="#8aa97e" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="eyebrow">For Iris</div>
+      <!-- 改成你想写的日期 -->
+      <div class="date">2026.6.21</div>
+    </header>
+
+    <div class="body-wrap">
+      <div class="ruled">
+
+        <!-- ↓↓↓ 把称呼换成她的名字 ↓↓↓ -->
+        <div class="greeting">你好，可爱鬼，</div>
+
+        <!-- ↓↓↓ 下面 <p> 里的文字全部换成你写的信。需要几段就放几个 <p>。 ↓↓↓ -->
+        <div class="letter">
+          <p>感觉时间好快呀，和你刚接触那会还是在你才到英国一个月的时候，现在你就要离开英国了，晚上和你通完电话以后，想到你在某次返校回北京的时候，写了一篇随笔，那我也想写，于是我就写了。
+</p>
+<p>回想起来，我们的相识更多地像个意外，互不相识的男孩惹女孩生气，然后男孩道歉女孩原谅，于是两个人就此有了接触的理由，虽然看着似乎和标准的青春电影模板一样，但我依然觉得这是个美好的开始，不过我想说的并不是这个开始，而是开始后的某天，是去江苏电网面试前一天的下午，我和两个同学在商场正看着西装呢，然后抬头看到了野人先生，于是就想到了前两天你生日给点的开心果蛋糕，那这时候有的人就心头一动，今天还没聊天呢，要怎么开启这个聊天呢，于是就去买了个开心果冰淇淋，然后拍了照片发过去，好像一直到晚上才得到回复，但抖音有已读，所以就也没多想。我觉得这一天会是一个开始，好像这是第一次，想要主动发消息，想要有联系，这天以后，每天就会以各种各样的理由去聊天，上游戏、续火花、分享日常、群里谁又有八卦...那肯定不是我确信自己喜欢你的时候，但一定是第一次心动的时候.
+</p>
+
+<p>后面的事情就变得顺其自然了，说实话我是很喜欢这样的相爱方式的，让我们喜欢的原因没那么浅薄。当然，你身上确实是有太多吸引我的地方了，比如在外独当一面但内心还是很细腻柔软，会和我边哭边说起以前的伤心事，又比如对于自己想要的东西十分明确也很有魄力，会放弃保研去选择做自己更想做的事，再比如那种轻飘飘地就能把事情做得很好的松弛感，当然，还有在宫斗剧般的留子圈里穿梭自如的能力、对朋友圈社交关系的感知力、对一些游戏或是女性主义的见解...虽然也有一些诸如冷暴力我的缺点，但那一定是我做的不对（自觉自省中）。</p>
+<p>想想你第一次给我开视频还是在意大利，那会还一直理头发，说话磕磕绊绊，表情也不自然，现在已经熟练地睡醒就打视频要亲亲抱抱了，每次看到你开视频，就看到一张漂亮的脸，就感觉这张脸好可爱，就感觉这个人很香，就想捏捏这个脸，然后亲亲亲亲亲亲。接到宝宝的视频是最幸福的事，当然，我也知道你开视频有一半时间都是在欣赏自己的美貌。</p>
+<p>相处到现在，我依然觉得我们互相的喜欢还是在加深的，我们对彼此的了解也越来越深，相处也越来越有默契，唯一的遗憾呢，就是我不够自律，没能在你回国前打理好自己，所以我会想在你在家一阵或者实习有着落后，再和你见面，当然也不会很晚，在七月中旬的样子，也许我们可以在迪士尼见面，度过一个愉快的周末。</p>
+<p>对了，今天在ktv唱了一首歌，是电影抓娃娃的主题曲《我想当风》，唱着唱着突然就感觉很像你，真诚，热烈，自由，希望你一直奔跑在找到自己的路上。</p>
+<div class="photos">
+          <img src="1.jpg" alt="">
+          <img src="2.jpg" alt="">
+        </div>
+<p>好啦，我写到这里的时候已经4:38了，要睡啦，希望这封信和动画可以让你在平安落地的时候感觉到温暖，晚安宝宝。</p>
+        </div>
+        <!-- ↑↑↑ 信的正文到这里结束 ↑↑↑ -->
+
+        <div class="sign">
+          <div class="from">可爱的云起</div>
+          <!-- 把这里换成你的署名 -->
+          <div class="name">2026.6.21</div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="footer">
+      <!-- 附言,可改可删 -->
+      <div class="ps"></div>
+      <!-- 爱心小印章 -->
+      <svg class="seal" width="58" height="58" viewBox="0 0 58 58" fill="none">
+        <circle cx="29" cy="29" r="26" fill="#F2C7C2" stroke="#E89A94" stroke-width="2" stroke-dasharray="3 3"/>
+        <path d="M29 41s-11-7.2-14.3-14C12.6 23 15.3 17.3 20.5 17.3c3.2 0 5.6 2.2 8.5 5.6 2.9-3.4 5.3-5.6 8.5-5.6 5.2 0 7.9 5.7 5.8 9.7C40 33.8 29 41 29 41Z" fill="#E89A94"/>
+      </svg>
+    </footer>
+  </article>
+
+  <div class="made">❀ For Iris ❀</div>
+
+<script>
+  (function(){
+    var LETTER_PASSWORD = 'iris0621';
+    var gate = document.getElementById('passwordGate');
+    var form = document.getElementById('passwordForm');
+    var input = document.getElementById('passwordInput');
+    var error = document.getElementById('passwordError');
+
+    function unlock(){
+      document.body.classList.remove('locked');
+      gate.classList.add('unlocked');
+      setTimeout(function(){
+        gate.style.display = 'none';
+      }, 460);
+    }
+
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      if(input.value.trim() === LETTER_PASSWORD){
+        unlock();
+        return;
+      }
+      error.textContent = '密码不对哦，再试一次。';
+      input.value = '';
+      input.focus();
+    });
+
+    input.focus();
+  })();
+</script>
+</body>
+</html>
